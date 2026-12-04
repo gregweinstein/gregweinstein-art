@@ -973,10 +973,6 @@ const STUDIO = [
    alt:"The word SWEET cut from Hostess Twinkie, Ding Dong and cupcake wrappers",
    desc:"Open a box of Hostess CupCakes and one word comes to mind before the first bite. Here the cupcakes themselves spell it out, chocolate with the white squiggle, on the same pink as a Sno Ball. Around it, the boxes pile up in every direction: Twinkies, Ding Dongs, Sno Balls, CupCakes. The word and the thing it describes come from the same box.",
    factline:"Sweet, 2026. 24 &times; 36 in. Hand-cut collage of Hostess packaging on foam core. One of one."},
-  {key:"israel",    title:"People of the <em>Comic</em> Book", img:"img/inv-israel.jpg",
-   alt:"The flag of Israel with its blue stripes and Star of David built from cut Marvel and DC superheroes",
-   desc:"The flag of Israel, filled with American superheroes. Every hero here traces back to a Jewish creator. Superman came from Jerry Siegel and Joe Shuster. Batman came from Bob Kane and Bill Finger. Captain America came from Joe Simon and Jack Kirby. Spider-Man, Thor, the Thing, and the Silver Surfer came from Stan Lee and Kirby. Wolverine and Storm came from Len Wein. Most of these men were the sons of immigrants, writing for American kids, and the heroes they made became America's own. Here those same heroes fill the blue stripes and build the Star of David at the center.",
-   factline:"People of the <em>Comic</em> Book, 2026. 36 &times; 48 in. Hand-cut collage of original comic-book pages on canvas. One of one."},
   {key:"allstar",   title:"All-Star Spangled Banner", img:"img/inv-allstar.jpg",
    alt:"An American flag hung vertically, Captain America filling the blue field, red stripes of Marvel and DC heroes and white stripes of speech bubbles",
    desc:"In 1940, All-Star Comics brought heroes from separate comic books together as the Justice Society of America, the first superhero team. Until then, heroes mostly worked alone. From then on, they could share a cause. This flag is that idea on a national scale. Marvel and DC share the same flag. Whatever company they came from, they're on the same team. Out of many, one.",
@@ -1062,8 +1058,8 @@ renderTiles("grid-studio", STUDIO, "showStudio");
 
 /* ===== POP ART GALLERY: START =====
    Work on view at Pop Art Gallery in Manhattan. No prices anywhere on the
-   site, so this pop-up has no price line. SuperStar moved here from STUDIO;
-   when the show ends, move it back. Spider-Spangled Banner moved here from
+   site, so this pop-up has no price line. SuperStar and People of the Comic Book
+   moved here from STUDIO; when the show ends, move them back. Spider-Spangled Banner moved here from
    The Hub (removed from ORDER, hero button points here); put it back in
    ORDER and the hero onclick back to showPiece when the show ends. Pieces without approved wall text fall
    back to the generic line rather than invented copy. */
@@ -1081,7 +1077,11 @@ const POPART = [
   {key:"superstar", title:"SuperStar",              img:"img/inv-superstar.jpg",
    alt:"Superman, arms crossed, inside a Star of David woven from strips of comic pages, over a black-and-white page of his origin",
    desc:"Superman first appeared in 1938. Two Jewish friends from Cleveland created him: Jerry Siegel and Joe Shuster, both sons of immigrants. They gave him a story their own people had told for thousands of years. The comic page behind the Star of David shows his parents placing him in a basket inside a rocket and sending him away to save him from their dying planet, a clear nod to baby Moses in his basket on the Nile. America's most famous hero, standing inside the star his story came from.",
-   factline:"SuperStar, 2026. 16 &times; 22 in. Hand-cut collage of original comic-book pages on mat board. One of one."}
+   factline:"SuperStar, 2026. 16 &times; 22 in. Hand-cut collage of original comic-book pages on mat board. One of one."},
+  {key:"israel",    title:"People of the <em>Comic</em> Book", img:"img/inv-israel.jpg",
+   alt:"The flag of Israel with its blue stripes and Star of David built from cut Marvel and DC superheroes",
+   desc:"The flag of Israel, filled with American superheroes. Every hero here traces back to a Jewish creator. Superman came from Jerry Siegel and Joe Shuster. Batman came from Bob Kane and Bill Finger. Captain America came from Joe Simon and Jack Kirby. Spider-Man, Thor, the Thing, and the Silver Surfer came from Stan Lee and Kirby. Wolverine and Storm came from Len Wein. Most of these men were the sons of immigrants, writing for American kids, and the heroes they made became America's own. Here those same heroes fill the blue stripes and build the Star of David at the center.",
+   factline:"People of the <em>Comic</em> Book, 2026. 36 &times; 48 in. Hand-cut collage of original comic-book pages on canvas. One of one."}
 ];
 renderTiles("grid-popart", POPART, "showPopArt");
 
