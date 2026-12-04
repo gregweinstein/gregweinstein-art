@@ -13,21 +13,56 @@
 
    Set MEASUREMENT_ID to the G- ID from Google Analytics. Until then the file
    still gives every view its own address but sends nothing anywhere. */
-(function(){
-  var MEASUREMENT_ID = "G-XXXXXXXXXX";
-  var live = /^G-[A-Z0-9]{6,}$/.test(MEASUREMENT_ID) && MEASUREMENT_ID !== "G-XXXXXXXXXX";
+/* Site tracking for gregweinstein.art, using GoatCounter
+   (https://www.goatcounter.com): free, no cookies, no personal data, so no
+   cookie banner is needed.
 
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ window.dataLayer.push(arguments); }
+   The site is one page that swaps views in place, so a plain counter would
+   only ever count "the home page". This file fixes that without touching the
+   page's own code:
+
+   1. Every view gets its own address: #process, #about, #commissions, and
+      #work/<section>/<key> for each artwork. Those links can be shared or
+      UTM-tagged, and opening one goes straight to that view.
+   2. Every view change is counted as its own page in GoatCounter, named
+      /process, /work/gallery/spider and so on, with the artwork as its title.
+   3. Inquiry emails, gallery links, the Visit The Hub button and zooming
+      into a piece are counted as events, named with the piece they came from.
+
+   Set SITE_CODE to the code chosen when signing up (the "gregweinstein" in
+   gregweinstein.goatcounter.com). Until then the file still gives every view
+   its own address but sends nothing anywhere. */
+(function(){
+  var SITE_CODE = "";
+  var live = /^[a-z0-9-]+$/.test(SITE_CODE);
+
+  /* count.js loads async; hits made before it arrives wait in this queue */
+  var queue = [];
+  function flush(){
+    var gc = window.goatcounter;
+    if(!gc || typeof gc.count !== "function") return false;
+    while(queue.length) gc.count(queue.shift());
+    return true;
+  }
   if(live){
+    window.goatcounter = { no_onload: true, endpoint: "https://" + SITE_CODE + ".goatcounter.com/count" };
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + SITE_CODE + ".goatcounter.com/count");
+    s.onload = flush;
     document.head.appendChild(s);
-    gtag("js", new Date());
-    gtag("config", MEASUREMENT_ID, { send_page_view: false });
   }
-  function send(name, params){ if(live) gtag("event", name, params || {}); }
+  function hit(vars){
+    if(!live) return;
+    queue.push(vars);
+    flush();
+  }
+  /* GoatCounter events are named by their path, which cannot start with "/" */
+  function send(name, title){
+    var piece = current.key ? "-" + current.section + "-" + current.key : "";
+    hit({ path: name + piece, title: title || name, event: true });
+  }
 
   function plain(html){
     var d = document.createElement("div");
@@ -53,7 +88,7 @@
     return list[key] || null;
   }
 
-  var current = { piece: "", section: "" };
+  var current = { piece: "", section: "", key: "" };
 
   function pageView(hash, title){
     var url = location.pathname + location.search + hash;
@@ -61,13 +96,7 @@
       try { history.replaceState(null, "", url); } catch(e){}
     }
     document.title = title === "Work" ? "Greg Weinstein" : title + " | Greg Weinstein";
-    send("page_view", {
-      page_location: location.origin + url,
-      page_path: "/" + (hash ? hash.slice(1) : ""),
-      page_title: title,
-      artwork: current.piece || undefined,
-      artwork_section: current.section || undefined
-    });
+    hit({ path: "/" + (hash ? hash.slice(1) : ""), title: title });
   }
 
   function wrap(name, after){
@@ -82,7 +111,7 @@
 
   Object.keys(PAGES).forEach(function(page){
     wrap(PAGES[page], function(){
-      current = { piece: "", section: "" };
+      current = { piece: "", section: "", key: "" };
       pageView(page === "home" ? "" : "#" + page, TITLES[page]);
     });
   });
@@ -91,40 +120,36 @@
       var item = find(section, key);
       if(!item) return;
       var title = plain(item.title);
-      current = { piece: title, section: section };
+      current = { piece: title, section: section, key: key };
       pageView("#work/" + section + "/" + key, title);
     });
   });
 
-  /* clicks that matter, with the piece on screen when they happened */
+  /* clicks that matter, named with the piece on screen when they happened */
   document.addEventListener("click", function(e){
     var t = e.target;
+    var where = current.piece ? " (" + current.piece + ")" : "";
     var a = t.closest && t.closest("a[href]");
-    var where = { artwork: current.piece || undefined, artwork_section: current.section || undefined };
     if(a){
       var href = a.getAttribute("href") || "";
       if(href.indexOf("mailto:") === 0){
-        var m = /subject=([^&]*)/.exec(href);
-        where.inquiry_subject = m ? decodeURIComponent(m[1]) : "";
-        where.link_text = (a.textContent || "").trim();
-        send("generate_lead", where);
+        send("inquiry-email", "Inquiry email" + where);
       } else if(/^https?:/.test(href) && a.hostname !== location.hostname){
-        where.link_url = href;
-        where.link_text = (a.textContent || "").trim();
-        send("outbound_click", where);
+        hit({ path: "outbound-" + a.hostname.replace(/^www\./, "") + (current.key ? "-" + current.section + "-" + current.key : ""),
+              title: "Link to " + a.hostname.replace(/^www\./, "") + where, event: true });
       }
       return;
     }
     var b = t.closest && t.closest("button");
     if(b && /visit the hub/i.test(b.textContent || "")){
-      send("visit_hub_click", where);
+      send("visit-hub", "Visit The Hub" + where);
       return;
     }
     if(t.closest && t.closest("#viewer")){
       var v = t.closest("#viewer");
       /* the page toggles the class on this same click, so read it after */
       setTimeout(function(){
-        if(v.classList.contains("zoomed")) send("zoom_artwork", where);
+        if(v.classList.contains("zoomed")) send("zoom", "Zoomed in" + where);
       }, 0);
     }
   }, true);
@@ -138,7 +163,7 @@
     } else if(PAGES[h] && h !== "home"){
       window[PAGES[h]]();
     } else {
-      current = { piece: "", section: "" };
+      current = { piece: "", section: "", key: "" };
       pageView("", "Work");
     }
   }

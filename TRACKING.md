@@ -2,26 +2,29 @@
 
 Branch `add-tracking`. Nothing here is live until it is merged into `main`.
 
+Counter: **GoatCounter** (goatcounter.com). Free for a personal site or small
+business, no cookies, no personal data, so no cookie banner.
+
 ## What it does
 
 - **Every part of the site gets its own link** (table below). Opening one goes
   straight to that page or artwork. Today the whole site lives at one address.
-- **Google Analytics 4 counts each of those as its own page view**, with the
-  artwork's title, so reports show which pieces people actually open.
-- **Events:** `generate_lead` (any inquiry or commission email link, with the
-  piece and subject), `outbound_click` (Pop Art Gallery links),
-  `visit_hub_click`, `zoom_artwork`.
+- **Each part is counted as its own page** in GoatCounter: `/process`,
+  `/work/gallery/spider` and so on, titled with the artwork's name.
+- **Events** (named with the piece on screen): `inquiry-email-...` for any
+  inquiry or commission email link, `outbound-popartny.com-...`,
+  `visit-hub-...`, `zoom-...`.
 - All of it is in `analytics.js`. The page's own code is untouched apart from
   one script tag.
 
-Until `MEASUREMENT_ID` in `analytics.js` holds a real G- ID, nothing is sent
-anywhere; only the per-part links work.
+Until `SITE_CODE` in `analytics.js` is filled in, nothing is sent anywhere;
+only the per-part links work.
 
 ## To go live
 
-1. Create a GA4 property for gregweinstein.art (Greg) and copy its
-   Measurement ID (starts `G-`).
-2. Put that ID in `analytics.js`.
+1. Sign up at goatcounter.com (Greg) with site code e.g. `gregweinstein`,
+   which gives `gregweinstein.goatcounter.com`.
+2. Put that code in `SITE_CODE` in `analytics.js`.
 3. Make the build keep it (below), since `build-site.py` rewrites `index.html`.
 4. Merge this branch into `main`. Pages republishes in about a minute.
 
@@ -44,7 +47,8 @@ shutil.copy(os.path.join(HERE, "analytics.js"), os.path.join(OUT, "analytics.js"
 
 ## Tagged links
 
-UTM tags go **before** the `#`:
+GoatCounter shows `utm_source` (or `ref`) as where the visit came from. Tags go
+**before** the `#`:
 
     https://gregweinstein.art/?utm_source=instagram&utm_medium=social&utm_campaign=bio#work/gallery/spider
 
