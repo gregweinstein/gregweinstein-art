@@ -22,9 +22,9 @@ only the per-part links work.
 
 ## To go live
 
-1. Sign up at goatcounter.com (Greg) with site code e.g. `gregweinstein`,
+1. Sign up at goatcounter.com (Greg). Done Dec 4: site code `gregweinstein`,
    which gives `gregweinstein.goatcounter.com`.
-2. Put that code in `SITE_CODE` in `analytics.js`.
+2. Put that code in `SITE_CODE` in `analytics.js`. Done.
 3. Make the build keep it (below), since `build-site.py` rewrites `index.html`.
 4. Merge this branch into `main`. Pages republishes in about a minute.
 

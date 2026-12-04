@@ -18,7 +18,7 @@
    gregweinstein.goatcounter.com). Until then the file still gives every view
    its own address but sends nothing anywhere. */
 (function(){
-  var SITE_CODE = "";
+  var SITE_CODE = "gregweinstein";
   var live = /^[a-z0-9-]+$/.test(SITE_CODE);
 
   /* count.js loads async; hits made before it arrives wait in this queue */
