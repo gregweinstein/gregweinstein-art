@@ -1,18 +1,3 @@
-/* Site tracking for gregweinstein.art.
-
-   The site is one page that swaps views in place, so a plain analytics tag
-   would only ever count "the home page". This file fixes that without
-   touching the page's own code:
-
-   1. Every view gets its own address: #process, #about, #commissions, and
-      #work/<section>/<key> for each artwork. Those links can be shared or
-      UTM-tagged, and opening one goes straight to that view.
-   2. Every view change is counted as its own page view in Google Analytics 4.
-   3. Inquiry emails, gallery links, the Visit The Hub button and zooming
-      into a piece are counted as events, with the piece they came from.
-
-   Set MEASUREMENT_ID to the G- ID from Google Analytics. Until then the file
-   still gives every view its own address but sends nothing anywhere. */
 /* Site tracking for gregweinstein.art, using GoatCounter
    (https://www.goatcounter.com): free, no cookies, no personal data, so no
    cookie banner is needed.
